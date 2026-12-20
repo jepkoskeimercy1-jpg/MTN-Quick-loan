@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghana Loan Application Portal</title>
+<style>
+:root{--gold:#ffcc00;--ink:#17202a;--muted:#66717d;--line:#e6e9ed;--bg:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:19px}.mark{display:inline-grid;place-items:center;background:var(--gold);border-radius:8px;width:34px;height:30px;margin-right:8px}
+.tag{font-size:11px;background:#fff5c7;padding:7px 10px;border-radius:30px;font-weight:700}
+main{max-width:760px;margin:26px auto;padding:0 15px}.hero{text-align:center;margin:25px 0}.hero h1{font-size:28px;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #17202a08}
+h2{font-size:20px;margin:0 0 18px}.steps{display:flex;gap:7px;margin-bottom:20px}.bar{height:6px;background:#e5e8ec;border-radius:8px;flex:1}.bar.on{background:var(--gold)}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 7px}input,select{width:100%;padding:13px;border:1px solid #d6dce2;border-radius:9px;font-size:15px;background:white}
+input[type=checkbox]{width:auto;margin-right:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+button{border:0;border-radius:10px;padding:14px 16px;font-weight:800;cursor:pointer}.primary{background:var(--gold);width:100%;margin-top:17px}.secondary{background:#edf0f3}
+.hidden{display:none}.hint,.fine{font-size:12px;color:var(--muted);line-height:1.55}.estimate{background:#fff8d9;padding:13px;border-radius:10px;margin:12px 0}
+.notice{background:#f3f6f8;padding:13px;border-radius:10px;color:#4c5966;font-size:12px;line-height:1.55;margin-top:14px}
+.error{color:#a32323;font-size:13px;margin-top:12px}.success{text-align:center;padding:20px 4px}.success .tick{font-size:48px}
+footer{text-align:center;padding:22px;color:#7c8792;font-size:11px;line-height:1.6}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:18px}.hero h1{font-size:23px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark">₵</span>Ghana Loan Portal</div><span class="tag">INDEPENDENT SERVICE</span></header>
+<main>
+<section class="hero"><h1>Apply for a loan</h1><p>Complete the application form to submit a request for review. Submission does not guarantee approval.</p></section>
+<section class="card" id="formCard">
+<div class="steps"><div class="bar on" id="b1"></div><div class="bar" id="b2"></div><div class="bar" id="b3"></div></div>
+<form id="loanForm">
+<section class="step" id="s1"><h2>Loan details · Step 1 of 3</h2>
+<label for="amount">Requested amount (GHS)</label><input id="amount" type="number" min="100" max="100000" step="50" value="1000" required>
+<div class="estimate">Illustrative principal-only estimate: <strong id="monthly">GHS 333.33 / month</strong><div class="fine">This is not a quote. No interest rate, fees, or lender terms are represented here.</div></div>
+<label for="term">Preferred repayment period</label><select id="term"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option></select>
+<label for="purpose">Purpose of loan</label><select id="purpose" required><option value="">Choose purpose</option><option>Personal expenses</option><option>Business</option><option>Education</option><option>Medical expenses</option><option>Household needs</option><option>Other</option></select>
+<button type="button" class="primary" onclick="go(2)">CONTINUE</button></section>
+<section class="step hidden" id="s2"><h2>Personal details · Step 2 of 3</h2>
+<label for="name">Full name</label><input id="name" maxlength="100" autocomplete="name" required>
+<label for="phone">Ghana phone number</label><input id="phone" type="tel" placeholder="0241234567 or +233241234567" autocomplete="tel" required>
+<label for="email">Email address (optional)</label><input id="email" type="email" maxlength="160" autocomplete="email">
+<div class="notice">Never enter your MoMo PIN, OTP, password, or SMS verification code on a loan application form. This site does not request those details.</div>
+<div class="grid"><button type="button" class="secondary" onclick="go(1)">BACK</button><button type="button" class="primary" onclick="go(3)">CONTINUE</button></div></section>
+<section class="step hidden" id="s3"><h2>Income details · Step 3 of 3</h2>
+<label for="employment">Employment status</label><select id="employment" required><option value="">Choose status</option><option>Employed</option><option>Self-employed</option><option>Business owner</option><option>Student</option><option>Unemployed</option></select>
+<label for="income">Monthly income (GHS)</label><input id="income" type="number" min="0" max="10000000" required>
+<label>Preferred disbursement channel</label><input value="MTN MoMo (preference only)" disabled>
+<div class="notice">MTN MoMo disbursement is not connected yet. A real payment integration requires an authorized MTN MoMo business account, API credentials, and applicable regulatory approvals. This form will only record your preference.</div>
+<label><input id="consent" type="checkbox" required>I confirm the details are accurate and consent to their use to review this loan request.</label>
+<p class="fine">Your information is submitted to the independent operator of this website. Do not submit sensitive credentials.</p>
+<div class="grid"><button type="button" class="secondary" onclick="go(2)">BACK</button><button type="submit" class="primary" id="submitBtn">SUBMIT APPLICATION</button></div>
+</section>
+<div class="error" id="error" role="alert"></div>
+</form></section>
+<section class="card hidden" id="done"><div class="success"><div class="tick">✓</div><h2>Application received</h2><p>Your request has been saved for review.</p><div class="estimate">Reference number: <strong id="reference"></strong><br>Status: <strong>Received</strong></div><p class="fine">This is not a loan approval or promise of disbursement. The operator will contact you through the contact details you provided if further steps are needed.</p></div></section>
+</main>
+<footer>This is an independently operated loan application portal. It is not the official MTN website and is not endorsed by MTN. MTN and MTN MoMo are trademarks of their respective owner. No MoMo PIN or OTP is collected.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function estimate(){const a=Number($('amount').value)||0,t=Number($('term').value)||1;$('monthly').textContent='GHS '+(a/t).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2})+' / month';}
+$('amount').addEventListener('input',estimate);$('term').addEventListener('change',estimate);estimate();
+function go(n){$('error').textContent='';if(n===2){if(!$('amount').reportValidity()||!$('purpose').reportValidity())return;}if(n===3){if(!$('name').reportValidity()||!$('phone').reportValidity()||!$('email').reportValidity())return;}for(let i=1;i<=3;i++){$('s'+i).classList.toggle('hidden',i!==n);$('b'+i).classList.toggle('on',i<=n);}}
+$('loanForm').addEventListener('submit',async e=>{e.preventDefault();$('error').textContent='';const btn=$('submitBtn');btn.disabled=true;btn.textContent='SUBMITTING…';
+const payload={amount:Number($('amount').value),term_months:Number($('term').value),purpose:$('purpose').value,full_name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),employment:$('employment').value,monthly_income:Number($('income').value),payment_preference:'MTN MoMo',consent:$('consent').checked};
+try{const r=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok)throw new Error(data.error||'Submission failed');$('formCard').classList.add('hidden');$('reference').textContent=data.reference;$('done').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}catch(err){$('error').textContent=err.message;}finally{btn.disabled=false;btn.textContent='SUBMIT APPLICATION';}});
+</script></body></html>
